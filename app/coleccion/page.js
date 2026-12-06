@@ -7,7 +7,7 @@ import { products } from '@/lib/data';
 export const metadata = { title: 'Colección · EX' };
 
 const views = {
-  nuevo: { title: 'Nuevo', img: '/img/EX-01.jpg', alt: 'Mujer con abrigo largo de noche', note: 'Hecho en España bajo pedido' },
+  nuevo: { title: 'Nuevo', img: '/img/EX-01.jpg', pos: '78% 50%', alt: 'Mujer con abrigo largo de noche', note: 'Hecho en España bajo pedido' },
   'segunda-vida': { title: 'Segunda vida', img: '/img/EX-09.jpg', alt: 'Tienda de segunda mano de noche', note: 'Ropa EX usada, revisada pieza a pieza' },
 };
 
@@ -19,7 +19,7 @@ export default async function Coleccion({ searchParams }) {
     <main>
       <Header />
       <section className="cover scrim" style={{ height: '46vh', minHeight: 320 }}>
-        <img src={v.img} alt={v.alt} />
+        <img src={v.img} alt={v.alt} style={{ objectPosition: v.pos || '50% 50%' }} />
         <h1 className="cover__text h-l">{v.title}</h1>
       </section>
       <section style={{ padding: '28px var(--pad)' }}>

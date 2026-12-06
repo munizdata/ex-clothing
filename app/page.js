@@ -32,7 +32,7 @@ export default function Home() {
       <section className="section">
         <div className="section__head">
           <h2 className="h-m">Nuevo</h2>
-          <Link href="/coleccion" className="label">Ver todo</Link>
+          <Link href="/coleccion" className="label tap">Ver todo</Link>
         </div>
         <div className="products">
           {products.filter((p) => p.type === 'nuevo').map((p) => <ProductCard key={p.slug} p={p} />)}

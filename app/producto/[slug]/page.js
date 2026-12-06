@@ -26,11 +26,11 @@ export default async function Producto({ params }) {
       <section className="mosaic">
         <div style={{ flex: '3 1 600px', minWidth: 0, display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 6 }}>
           <img src={p.img} alt={p.alt} className="r45" style={{ gridColumn: '1 / -1', width: '100%', objectFit: 'cover' }} />
-          <img src="/img/EX-01.jpg" alt="Prenda EX puesta, de noche en la calle" className="r34" style={{ width: '100%', objectFit: 'cover' }} />
-          <img src="/img/EX-04.jpg" alt="La serie de estampados EX en tres amigos" className="r34" style={{ width: '100%', objectFit: 'cover' }} />
+          <img src="/img/EX-01.jpg" alt="Prenda EX puesta, de noche en la calle" className="r34 only-desktop" style={{ width: '100%', objectFit: 'cover' }} />
+          <img src="/img/EX-04.jpg" alt="La serie de estampados EX en tres amigos" className="r34 only-desktop" style={{ width: '100%', objectFit: 'cover' }} />
         </div>
         <div style={{ flex: '2 1 360px', minWidth: 0, padding: 'clamp(24px, 4vw, 56px)', display: 'flex', flexDirection: 'column', gap: 28, alignSelf: 'flex-start', position: 'sticky', top: 0 }}>
-          <Link href={used ? '/coleccion?vista=segunda-vida' : '/coleccion'} className="label muted">← {used ? 'Segunda vida' : 'Nuevo'}</Link>
+          <Link href={used ? '/coleccion?vista=segunda-vida' : '/coleccion'} className="label muted tap">← {used ? 'Segunda vida' : 'Nuevo'}</Link>
           <div>
             <h1 className="h-l" style={{ fontSize: 'clamp(40px, 4vw, 64px)' }}>{p.name}</h1>
             <p style={{ margin: '12px 0 0', fontSize: 18 }}>[Precio]</p>
