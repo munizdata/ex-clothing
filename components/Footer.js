@@ -6,7 +6,9 @@ export default function Footer() {
       <Link href="/" className="footer__logo">EX</Link>
       <nav aria-label="Pie" className="footer__nav">
         <a href="#instagram">Instagram</a>
-        <Link href="/recogida">Recogida</Link>
+        <Link href="/comunidad">Comunidad</Link>
+        <Link href="/segunda-vida">Segunda vida</Link>
+        <Link href="/nosotros">Sobre EX</Link>
         <a href="#envios">Envíos</a>
         <a href="#legal">Legal</a>
       </nav>
