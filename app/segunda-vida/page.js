@@ -1,0 +1,5 @@
+import Header from '@/components/Header';
+import Footer from '@/components/Footer';
+import Link from 'next/link';
+export const metadata={title:'Segunda vida · EX'};
+export default function Resale(){return <main><Header/><section className="mosaic"><div className="cover r1610" style={{flex:'2 1 540px',minWidth:0}}><img src="/img/EX-09.jpg" alt="Ropa de segunda mano"/></div><div className="panel" style={{flex:'1 1 320px'}}><p className="label muted">EX / Segunda vida</p><h1 className="h-l">La ropa sigue.<br/><span className="it">La historia cambia.</span></h1><p>Un futuro mercado entre miembros de EX, exclusivo de prendas de la marca.</p><Link className="btn" href="/coleccion?vista=segunda-vida">Explorar catálogo de muestra</Link></div></section><section className="section"><h2 className="h-m">Compra. Viste. Revende.</h2><p className="muted">Marketplace en preparación. Aún no admite anuncios ni transacciones entre particulares.</p><Link className="label link-line" href="/comunidad">Conoce la comunidad</Link></section><Footer/></main>}
