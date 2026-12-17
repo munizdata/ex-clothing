@@ -11,7 +11,7 @@ export default function Studio(){
   const [busy,wait]=useState(false);
   const seq=useRef(0);
   const draft=edit||design||initial;
-  const update=obj=>set(old=>({...old||design||initial,...obj}));
+  const update=obj=>set(old=>({...(old||design||initial),...obj}));
   const dark=draft.color==='Negro';
   async function load(e){
     const file=e.target.files[0]; e.target.value='';
@@ -58,7 +58,7 @@ export default function Studio(){
         <div className="sizes" role="group" aria-label="Color de camiseta">{['Hueso','Negro'].map(color=><button key={color} aria-pressed={color===draft.color} onClick={()=>update({color})}>{color}</button>)}</div>
         <label>Tamaño del estampado<input type="range" min="12" max="44" value={draft.width} onChange={e=>update({width:+e.target.value})}/></label>
         <label>Posición vertical<input type="range" min="24" max="42" value={draft.y} onChange={e=>update({y:+e.target.value})}/></label>
-        <button className="btn" disabled={!ready||busy} onClick={()=>{patch({design:draft});set(null)}}>
+        <button className="btn" disabled={!ready||busy||Boolean(design && !edit)} onClick={()=>{patch({design:draft});set(null)}}>
           {design && !edit?<><Icon name="tick"/>Boceto guardado</>:'Guardar boceto'}
         </button>
         {(edit||design) && <button className="line" disabled={busy} onClick={()=>{patch({design:null});set(null);warn('')}}>Borrar boceto</button>}

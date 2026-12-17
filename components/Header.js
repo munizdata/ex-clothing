@@ -14,7 +14,7 @@ function Search({close}) {
   return <div>
     <h2>Buscar prendas</h2>
     <input autoFocus type="search" aria-label="Buscar por prenda o color" value={q} onChange={e=>set(e.target.value)} placeholder="Prenda, modelo o color"/>
-    <p className="micro muted" role="status">{hits.length} resultados</p>
+    <p className="micro muted" role="status">{hits.length} {hits.length===1?'resultado':'resultados'}</p>
     {!hits.length && <button className="line" onClick={()=>set('')}>Borrar búsqueda</button>}
     {hits.map(p=><Link className="mini" onClick={close} key={p.slug} href={'/producto/'+p.slug}>
       <img alt="" src={photo(p.image)}/><span>{p.name}<small>{p.color}{p.size && ' · Segunda vida · '+p.size}</small></span>{money(p.price)}

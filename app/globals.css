@@ -67,12 +67,12 @@ nav a{min-height:44px;display:inline-flex;align-items:center}
 @keyframes fade{from{opacity:.5}}
 .shopHome{padding-top:clamp(40px,4vw,72px)}
 .grid,.essays{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 14px}
-.card{position:relative;min-width:0;--meta:68px}
+.card{position:relative;min-width:0;container-type:inline-size}
 .cardPhoto{aspect-ratio:4/5;position:relative;overflow:hidden;background:#212120}
 .cardPhoto img{height:100%}
 .cardPhoto img,.panel img{transition:transform .7s var(--ease)}
 .card .icon.save,.quick,.gallery span,.dismiss{position:absolute;right:9px;top:9px;background:#131312ad;color:white;border-radius:50%;backdrop-filter:blur(8px)}
-.quick{top:auto;bottom:calc(var(--meta) + 10px);background:#f9f8f2;color:#111}
+.quick{top:calc(125cqw - 54px);background:#f9f8f2;color:#111}
 .meta{display:flex;justify-content:space-between;gap:8px;padding-top:14px;font-size:14px}
 .meta span:last-child{white-space:nowrap}
 .card>a{display:block;min-height:100%}
@@ -223,6 +223,7 @@ aside h2{font-size:38px}
   .look small{font-size:8px}
   .tools{gap:0}
   .favLink{display:none}
+  .card .icon.save,.quick{touch-action:manipulation}
   .btn{min-height:49px;gap:18px;padding:0 19px}
   .section{padding-block:42px}
   h1{font-size:clamp(49px,12vw,80px)}
@@ -242,7 +243,7 @@ aside h2{font-size:38px}
   .card>a small{font-size:11px}
   .card .icon.save,.quick{right:4px;width:40px;height:40px;min-height:40px;min-width:40px}
   .card .icon.save{top:4px}
-  .quick{bottom:86px}
+  .quick{top:calc(125cqw - 45px)}
   .tag{font-size:9px;top:10px;left:5px;padding:6px}
   footer{padding-top:38px}
   footer nav{column-gap:18px}
@@ -250,9 +251,14 @@ aside h2{font-size:38px}
   .filters{margin:18px 0}
   .sort select,.tabs button{font-size:13px}
   .dialogBody{padding:64px var(--pad) 32px}
-  .gallery img{height:52svh;min-height:290px}
+  .gallery img{height:47svh;min-height:248px}
   .gallery button{position:relative}
-  .info{padding-top:10px}
+  .info{display:flex;flex-direction:column;padding-top:10px}
+  .info .purchase{margin:8px 0 0}
+  .info>p{margin:18px 0}
+  .info>p,.info>.paired,.info>details{order:1}
+  .zoom img{width:160vw;max-width:none}
+  .zoom .dialogBody{width:max-content}
   .info .bar:first-of-type{margin:10px 0}
   .info h1{font-size:43px}
   .resale{gap:24px}
@@ -276,7 +282,8 @@ aside h2{font-size:38px}
   .progress{width:26px}
   .tag{font-size:8px;letter-spacing:0}
   .meta{font-size:12px}
-  .quick{bottom:82px}
+  .sizes{gap:4px}
+  .sizes button{min-width:34px}
   .tabs{gap:12px}
   .tabs button{font-size:12px}
   .tools .icon{min-width:40px}
