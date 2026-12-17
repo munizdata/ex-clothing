@@ -6,8 +6,9 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
 const serif = Instrument_Serif({ subsets: ['latin'], weight: '400', style: ['normal', 'italic'], variable: '--font-serif' });
 
 export const metadata = {
-  title: 'EX',
-  description: 'Ropa EX de primera y segunda mano, hecha en el país donde la llevas.',
+  title: 'EX — Nocturna',
+  robots: { index: false, follow: false },
+  description: 'Moda urbana, diseños de la comunidad y prendas EX de segunda mano.',
 };
 
 export default function RootLayout({ children }) {
@@ -19,3 +20,4 @@ export default function RootLayout({ children }) {
     </html>
   );
 }
+

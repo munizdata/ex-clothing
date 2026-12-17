@@ -1,17 +1,10 @@
 import Link from 'next/link';
-
+import {Mark} from './Icons';
+import {nav} from '@/lib/data';
 export default function Footer() {
-  return (
-    <footer className="footer">
-      <Link href="/" className="footer__logo">EX</Link>
-      <nav aria-label="Pie" className="footer__nav">
-        <a href="#instagram">Instagram</a>
-        <Link href="/comunidad">Comunidad</Link>
-        <Link href="/segunda-vida">Segunda vida</Link>
-        <Link href="/nosotros">Sobre EX</Link>
-        <a href="#envios">Envíos</a>
-        <a href="#legal">Legal</a>
-      </nav>
-    </footer>
-  );
+  return <footer>
+    <Link href="/" aria-label="EX · Inicio"><Mark/></Link>
+    <nav aria-label="Pie de página">{nav.map(([url,name])=><Link href={url} key={url}>{name}</Link>)}<Link href="/favoritos">Favoritos</Link></nav>
+    <small>Prototipo EX · Precios y perfiles de ejemplo. Sin pagos ni envíos. Los cambios se guardan en este navegador.</small>
+  </footer>;
 }

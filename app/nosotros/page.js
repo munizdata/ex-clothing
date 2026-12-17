@@ -1,5 +1,15 @@
+import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import Link from 'next/link';
+import Icon from '@/components/Icons';
 export const metadata={title:'Sobre EX'};
-export default function About(){return <main><Header/><section className="mosaic"><div className="cover r1610" style={{flex:'2 1 540px',minWidth:0}}><img src="/img/EX-12.jpg" alt="Taller de serigrafía"/></div><div className="panel" style={{flex:'1 1 320px'}}><p className="label muted">Sobre EX</p><h1 className="h-l">Moda urbana.<br/><span className="it">Hecha entre todos.</span></h1><p>Nuestro compromiso: fabricación española, algodón ecológico y prendas que sigan teniendo vida después de la primera compra.</p></div></section><section className="section steps"><div><h2 className="h-m">Crear</h2><p>Diseños de la comunidad, seleccionados con una dirección artística propia.</p><Link className="label link-line" href="/tu-idea">Tu idea</Link></div><div><h2 className="h-m">Compartir</h2><p>Identidad y estilo propios, con perfiles públicos voluntarios.</p><Link className="label link-line" href="/comunidad">Comunidad</Link></div><div><h2 className="h-m">Reutilizar</h2><p>Una segunda vida para las prendas EX.</p><Link className="label link-line" href="/segunda-vida">Segunda vida</Link></div></section><Footer/></main>}
+const sections=[
+  ['La prenda','Queremos fabricar en España, con algodón ecológico. Empezamos con una colección corta que sigue el recorrido de una noche en la ciudad.','Ver Nocturna','/coleccion'],
+  ['El dibujo','Puedes proponer un diseño. El equipo de EX elige las piezas de cada colección y acuerda con sus autores cómo participarán en los beneficios.','Probar el estudio','/tu-idea'],
+  ['El armario','En EX decides si quieres tener un perfil público y qué prendas o fotos mostrar. Puedes seguir a otras personas sin exponer tus compras.','Conocer a la comunidad','/comunidad'],
+  ['La segunda vida','Cuando una prenda ya no encaje contigo, podrás ofrecerla en un mercado reservado a ropa EX. El siguiente capítulo lo escribe quien se la lleva.','Explorar segunda mano','/segunda-vida']
+];
+export default function About(){return <main><Header/>
+  <div className="workshop"><img src="/img/EX-12.jpg" alt="Taller de serigrafía"/><div><p className="kicker">Sobre EX</p><h1>Lo que fuiste<br/>no es <i>lo que serás.</i></h1></div></div>
+  <section className="section essays">{sections.map(([title,text,cta,url])=><article key={url}><h2>{title}</h2><p>{text}</p><Link className="line" href={url}>{cta}<Icon name="up" size={17}/></Link></article>)}</section>
+  <Footer/></main>}

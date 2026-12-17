@@ -1,7 +1,12 @@
-import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import ProductCard from '@/components/ProductCard';
-import { products } from '@/lib/data';
-export const metadata={title:'Perfil de ejemplo · EX'};
-export default function Profile(){return <main><Header/><section className="section"><p className="label muted">Perfil ficticio · vista previa</p><h1 className="h-l">@archivo.ex</h1><p>Ropa, ciudad y segundas vidas.</p><p className="muted">Así podría verse un perfil público voluntario.</p><div className="section__head"><h2 className="h-m">Armario público</h2></div><div className="products">{products.slice(0,2).map(p=><ProductCard key={p.slug} p={p}/>)}</div></section><section className="section"><h2 className="h-m">Publicaciones</h2><div className="mosaic"><div className="cover r34" style={{maxWidth:340}}><img src="/img/EX-02.jpg" alt="Look urbano de ejemplo"/></div><div className="panel" style={{flex:1}}><p className="label muted">Publicación de ejemplo</p><p>Una noche más en la ciudad.</p></div></div></section><section className="section steps"><div><h2 className="h-m">Diseños</h2><p>Las creaciones que decidas compartir aparecerán aquí.</p><Link href="/tu-idea" className="label link-line">Tu idea</Link></div><div><h2 className="h-m">Segunda vida</h2><p>Las prendas que quieras revender tendrán su propio espacio.</p><Link href="/segunda-vida" className="label link-line">Explorar</Link></div></section><Footer/></main>}
+import {Profile} from '@/components/Community';
+import {people} from '@/lib/data';
+import {notFound} from 'next/navigation';
+export const metadata={title:'Armario · EX'};
+export default async function Member({searchParams}){
+  const {id='vera'}=await searchParams;
+  const person=people.find(p=>p.id===id);
+  if(!person)notFound();
+  return <main><Header/><Profile key={id} person={person}/><Footer/></main>;
+}

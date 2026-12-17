@@ -1,27 +1,24 @@
 'use client';
-import { useState } from 'react';
-import { useBag } from '@/components/BagProvider';
-import { sizes } from '@/lib/data';
+import {useState} from 'react';
+import Link from 'next/link';
+import {sizes} from '@/lib/data';
+import {useBag} from '@/components/BagProvider';
+import Icon from '@/components/Icons';
 
-export default function AddToBag({ slug, used }) {
-  const { add } = useBag();
-  const [size, setSize] = useState(used ? null : 'M');
-  const [added, setAdded] = useState(false);
-  return (
-    <>
-      {!used && (
-        <div role="group" aria-label="Talla" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <span className="label muted">Talla</span>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-            {sizes.map((s) => (
-              <button key={s} type="button" className="chip" aria-pressed={s === size} onClick={() => { setSize(s); setAdded(false); }}>{s}</button>
-            ))}
-          </div>
-        </div>
-      )}
-      <button type="button" className="btn" style={{ width: '100%' }} onClick={() => { add(slug, size); setAdded(true); }}>
-        {added ? `Añadida${size ? ' · talla ' + size : ''}` : 'Añadir a la bolsa'}
-      </button>
-    </>
-  );
+export default function AddToBag({p}) {
+  const {items,change,ready}=useBag();
+  const [size,select]=useState(p.size||'');
+  const [added,setAdded]=useState(false);
+  const qty=items.find(i=>i.slug===p.slug && i.size===size)?.qty||0;
+  return <div className="purchase">
+    {p.size ? <p>Talla {p.size} · Una sola unidad · {p.condition}</p> :
+      <div role="group" aria-label="Elige tu talla" className="sizes">
+        {sizes.map(s=><button key={s} aria-pressed={size===s} onClick={()=>{select(s);setAdded(false)}}>{s}</button>)}
+      </div>}
+    {(qty && (added || p.size || qty>=10)) ?
+      <Link className="btn" href="/bolsa"><Icon name="tick"/> En la bolsa · Ver bolsa <Icon name="arrow"/></Link> :
+      <button className="btn" disabled={!size||!ready} onClick={()=>{change(p.slug,size,1);setAdded(true)}}>
+        {size?'Añadir a la bolsa':'Elige tu talla'}<Icon name="bag" size={18}/></button>}
+    <small>Precio de muestra · Compra simulada</small>
+  </div>;
 }

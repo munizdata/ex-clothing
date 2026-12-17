@@ -1,5 +1,18 @@
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import Link from 'next/link';
+import Catalog from '@/components/Catalog';
+import Sell from '@/components/Sell';
 export const metadata={title:'Segunda vida · EX'};
-export default function Resale(){return <main><Header/><section className="mosaic"><div className="cover r1610" style={{flex:'2 1 540px',minWidth:0}}><img src="/img/EX-09.jpg" alt="Ropa de segunda mano"/></div><div className="panel" style={{flex:'1 1 320px'}}><p className="label muted">EX / Segunda vida</p><h1 className="h-l">La ropa sigue.<br/><span className="it">La historia cambia.</span></h1><p>Un futuro mercado entre miembros de EX, exclusivo de prendas de la marca.</p><Link className="btn" href="/coleccion?vista=segunda-vida">Explorar catálogo de muestra</Link></div></section><section className="section"><h2 className="h-m">Compra. Viste. Revende.</h2><p className="muted">Marketplace en preparación. Aún no admite anuncios ni transacciones entre particulares.</p><Link className="label link-line" href="/comunidad">Conoce la comunidad</Link></section><Footer/></main>}
+export default function Resale(){
+  return <main><Header/><section className="section">
+    <div className="resale">
+      <div><p className="kicker">Segunda mano · Solo EX</p><h1>Segunda vida</h1>
+        <p>Encuentra una prenda de otro armario o prepara un anuncio para la tuya. Cada pieza es única.</p>
+        <Sell/>
+      </div>
+      <img src="/img/EX-09.jpg" alt="Una persona examina una chaqueta vaquera junto a un perchero"/>
+    </div>
+    <p className="muted">Anuncios y precios de muestra. La compraventa entre particulares aún no está disponible.</p>
+    <Catalog mode="used"/>
+  </section><Footer/></main>;
+}
