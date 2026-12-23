@@ -1,5 +1,6 @@
 import { Inter, Instrument_Serif } from 'next/font/google';
 import { BagProvider } from '@/components/BagProvider';
+import { socialMetadata } from '@/lib/social';
 import './globals.css';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
@@ -7,6 +8,7 @@ const serif = Instrument_Serif({ subsets: ['latin'], weight: '400', style: ['nor
 
 export const metadata = {
   title: 'EX',
+  ...socialMetadata(),
   description: 'Ropa EX de primera y segunda mano, hecha en el país donde la llevas.',
 };
 

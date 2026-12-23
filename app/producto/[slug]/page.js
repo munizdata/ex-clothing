@@ -4,6 +4,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import AddToBag from './AddToBag';
 import { products } from '@/lib/data';
+import { socialMetadata } from '@/lib/social';
 
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
@@ -12,7 +13,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const p = products.find((x) => x.slug === slug);
-  return { title: p ? `${p.name} · EX` : 'EX' };
+  if (!p) notFound();
+  return { title: `${p.name} · EX`, ...socialMetadata(p) };
 }
 
 export default async function Producto({ params }) {
